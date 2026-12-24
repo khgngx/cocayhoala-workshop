@@ -452,8 +452,10 @@ document.addEventListener('DOMContentLoaded', () => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('guestName').value.trim() || 'Khách mời Sống Xanh';
-      const group = document.getElementById('guestGroup').value;
-      const session = document.getElementById('guestSession').value;
+      const groupEl = form.querySelector('input[name="guestGroup"]:checked');
+      const sessionEl = form.querySelector('input[name="guestSession"]:checked');
+      const group = groupEl ? groupEl.value : 'Sinh viên';
+      const session = sessionEl ? sessionEl.value : 'Đợt 1 — Tháng 02/2027';
       const randCode = 'CCHL-' + Math.floor(1000 + Math.random() * 9000);
 
       document.getElementById('ticketGuestName').textContent = name;

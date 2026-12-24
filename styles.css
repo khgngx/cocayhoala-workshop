@@ -37,12 +37,17 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-deep);
   color: var(--text-cream);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 body {
@@ -1154,19 +1159,26 @@ body.poster-focus-mode .poster-frame {
    ========================================================================== */
 .register-section {
   padding: 84px 0 110px;
+  overflow-x: clip;
 }
 
 .register-shell {
   display: grid;
-  grid-template-columns: 1fr 1.08fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: 44px;
   padding: 48px;
+  width: 100%;
+  max-width: 100%;
   border-radius: 28px;
   background:
     radial-gradient(circle at top right, rgba(231, 158, 76, 0.24), transparent 55%),
     linear-gradient(145deg, rgba(82, 41, 12, 0.76) 0%, rgba(36, 17, 5, 0.9) 100%);
   border: 1px solid var(--border-gold-strong);
   box-shadow: 0 30px 80px rgba(10, 4, 1, 0.55);
+}
+
+.register-info {
+  min-width: 0;
 }
 
 .register-desc {
@@ -1191,6 +1203,11 @@ body.poster-focus-mode .poster-frame {
   border-radius: 16px;
   background: rgba(255, 224, 178, 0.06);
   border: 1px solid rgba(255, 224, 178, 0.16);
+  min-width: 0;
+}
+
+.meta-row > div {
+  min-width: 0;
 }
 
 .meta-icon {
@@ -1215,13 +1232,24 @@ body.poster-focus-mode .poster-frame {
 .meta-row p {
   font-size: 0.86rem;
   color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 
 .register-form-box {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   background: rgba(28, 13, 3, 0.65);
   border: 1px solid var(--border-gold);
   border-radius: 22px;
   padding: 32px;
+}
+
+.workshop-form {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .workshop-form h3 {
@@ -1233,6 +1261,7 @@ body.poster-focus-mode .poster-frame {
 
 .form-sub {
   font-size: 0.86rem;
+  line-height: 1.5;
   color: var(--text-muted);
   margin-bottom: 22px;
 }
@@ -1242,31 +1271,165 @@ body.poster-focus-mode .poster-frame {
   flex-direction: column;
   gap: 7px;
   margin-bottom: 16px;
+  min-width: 0;
+  width: 100%;
 }
 
 .field-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
+  width: 100%;
+  min-width: 0;
 }
 
-.field-group label {
+.field-group label,
+.choice-fieldset legend {
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-cream);
 }
 
+.choice-fieldset {
+  border: none;
+  padding: 0;
+  margin-inline: 0;
+}
+
+.choice-fieldset legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.choice-grid {
+  display: grid;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+}
+
+.choice-grid-2 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.choice-grid-3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.choice-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 224, 178, 0.22);
+  background-color: rgba(255, 246, 232, 0.06);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.18s ease;
+}
+
+.choice-chip:hover {
+  border-color: rgba(255, 224, 178, 0.42);
+  background-color: rgba(255, 246, 232, 0.1);
+}
+
+.choice-chip input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.chip-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 224, 178, 0.48);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.chip-dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  transform: scale(0);
+  transition: transform 0.2s var(--ease-out-expo);
+}
+
+.chip-text {
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-cream);
+  min-width: 0;
+}
+
+.choice-chip:has(input:checked) {
+  border-color: var(--accent-gold);
+  background-color: rgba(255, 212, 138, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.choice-chip:has(input:checked) .chip-dot {
+  border-color: var(--accent-gold);
+}
+
+.choice-chip:has(input:checked) .chip-dot::after {
+  transform: scale(1);
+}
+
+.choice-chip:has(input:checked) .chip-text {
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.choice-chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
 .field-group input,
 .field-group select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid rgba(255, 224, 178, 0.24);
-  background: rgba(255, 246, 232, 0.07);
+  background-color: rgba(255, 246, 232, 0.07);
   color: var(--text-white);
   font-family: var(--font-body);
   font-size: 0.9rem;
+  line-height: 1.4;
   outline: none;
-  transition: border-color 0.25s ease, background 0.25s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.field-group select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  padding-right: 38px;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffd48a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+}
+
+.field-group select::-ms-expand {
+  display: none;
 }
 
 .field-group select option {
@@ -1281,13 +1444,15 @@ body.poster-focus-mode .poster-frame {
 .field-group input:focus,
 .field-group select:focus {
   border-color: var(--accent-gold);
-  background: rgba(255, 246, 232, 0.12);
+  background-color: rgba(255, 246, 232, 0.12);
 }
 
 .submit-btn {
+  display: block;
   width: 100%;
+  max-width: 100%;
   margin-top: 8px;
-  padding: 15px 24px;
+  padding: 15px 20px;
   border: none;
   border-radius: 14px;
   background: linear-gradient(135deg, #ffd486 0%, #da8329 100%);
@@ -1295,6 +1460,9 @@ body.poster-focus-mode .poster-frame {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.95rem;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
   cursor: pointer;
   box-shadow: 0 10px 26px rgba(218, 131, 41, 0.35);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -1308,6 +1476,8 @@ body.poster-focus-mode .poster-frame {
 /* Digital Herbal Ticket Pass */
 .ticket-pass {
   animation: heroRevealUp 0.6s var(--ease-out-expo) forwards;
+  width: 100%;
+  max-width: 100%;
   border: 1px dashed var(--accent-gold);
   border-radius: 18px;
   padding: 24px;
@@ -1316,9 +1486,12 @@ body.poster-focus-mode .poster-frame {
 
 .ticket-badge {
   display: inline-block;
+  max-width: 100%;
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  white-space: normal;
   color: #231002;
   background: var(--accent-gold);
   padding: 4px 10px;
@@ -1345,17 +1518,22 @@ body.poster-focus-mode .poster-frame {
 .ticket-row {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 12px;
   font-size: 0.88rem;
+  min-width: 0;
 }
 
 .ticket-row span {
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .ticket-row strong {
   color: var(--text-white);
   text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .ticket-code {
@@ -1449,14 +1627,25 @@ body.poster-focus-mode .poster-frame {
   }
 
   .register-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
     padding: 28px 22px;
   }
 }
 
 @media (max-width: 640px) {
+  .container {
+    padding: 0 14px;
+  }
+
   .top-nav {
     padding: 10px 14px;
+  }
+
+  .nav-cta-btn {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 
   .mode-toggle-btn {
@@ -1472,12 +1661,55 @@ body.poster-focus-mode .poster-frame {
     border-radius: 16px;
   }
 
+  .poster-overlay {
+    padding: 3.6cqw 3.4cqw 2.4cqw;
+  }
+
+  .stage-hint-pill {
+    padding: 3px 10px;
+    font-size: 9.5px;
+    margin-bottom: 1.4cqw;
+    max-width: 92%;
+    text-align: center;
+  }
+
+  .poster-bottom {
+    padding-inline: 0.5cqw;
+  }
+
+  .poster-info-grid {
+    gap: 2.2cqw;
+    font-size: 9px;
+    line-height: 1.36;
+  }
+
+  .hero-action-strip {
+    width: min(95vw, 420px);
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-primary-gold,
+  .btn-ghost-warm {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    padding: 13px 20px;
+    font-size: 0.9rem;
+  }
+
+  .story-section,
+  .ingredients-section,
+  .agenda-section {
+    padding: 56px 0;
+  }
+
   .timeline-wrapper::before {
     left: 15px;
   }
 
   .timeline-item {
-    grid-template-columns: 32px 1fr;
+    grid-template-columns: 32px minmax(0, 1fr);
   }
 
   .timeline-time {
@@ -1497,8 +1729,89 @@ body.poster-focus-mode .poster-frame {
     padding: 20px;
   }
 
+  .register-section {
+    padding: 52px 0 76px;
+  }
+
+  .register-shell {
+    padding: 22px 16px;
+    gap: 24px;
+    border-radius: 20px;
+  }
+
+  .meta-row {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .register-form-box {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .workshop-form h3 {
+    font-size: 1.16rem;
+  }
+
+  .field-row,
+  .choice-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
   .field-row {
-    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .field-group {
+    margin-bottom: 14px;
+  }
+
+  /* 16px prevents iOS Safari automatic zoom-in when focusing inputs */
+  .field-group input,
+  .field-group select {
+    font-size: 16px;
+    padding: 12px 13px;
+  }
+
+  .field-group select {
+    padding-right: 36px;
+  }
+
+  .submit-btn {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+  }
+
+  .ticket-pass {
+    padding: 18px 14px;
+    border-radius: 14px;
+  }
+
+  .ticket-badge {
+    border-radius: 10px;
+    font-size: 0.66rem;
+  }
+
+  .ticket-header h4 {
+    font-size: 0.95rem;
+  }
+
+  .ticket-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 224, 178, 0.08);
+  }
+
+  .ticket-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .ticket-row strong {
+    text-align: left;
   }
 }
 

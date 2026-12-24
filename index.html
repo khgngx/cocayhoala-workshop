@@ -458,23 +458,42 @@
                 </div>
               </div>
 
-              <div class="field-row">
-                <div class="field-group">
-                  <label for="guestGroup">Bạn thuộc nhóm khách mời</label>
-                  <select id="guestGroup" name="guestGroup">
-                    <option value="Sinh viên">Sinh viên các trường ĐH / CĐ</option>
-                    <option value="Cộng đồng sống xanh">Thành viên Cộng đồng sống xanh</option>
-                    <option value="Yêu mỹ phẩm thuần chay">Người yêu thích thảo dược &amp; thuần chay</option>
-                  </select>
+              <fieldset class="field-group choice-fieldset">
+                <legend>Bạn thuộc nhóm khách mời</legend>
+                <div class="choice-grid choice-grid-3">
+                  <label class="choice-chip">
+                    <input type="radio" name="guestGroup" value="Sinh viên" checked />
+                    <span class="chip-dot"></span>
+                    <span class="chip-text">Sinh viên ĐH / Cao đẳng</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="radio" name="guestGroup" value="Cộng đồng sống xanh" />
+                    <span class="chip-dot"></span>
+                    <span class="chip-text">Cộng đồng sống xanh</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="radio" name="guestGroup" value="Yêu mỹ phẩm thuần chay" />
+                    <span class="chip-dot"></span>
+                    <span class="chip-text">Yêu thảo dược &amp; thuần chay</span>
+                  </label>
                 </div>
-                <div class="field-group">
-                  <label for="guestSession">Khung đợt mong muốn</label>
-                  <select id="guestSession" name="guestSession">
-                    <option value="Đợt 1 — Tháng 02/2027">Đợt 1 — Tháng 02/2027</option>
-                    <option value="Đợt 2 — Tháng 03/2027">Đợt 2 — Tháng 03/2027</option>
-                  </select>
+              </fieldset>
+
+              <fieldset class="field-group choice-fieldset">
+                <legend>Khung đợt mong muốn</legend>
+                <div class="choice-grid choice-grid-2">
+                  <label class="choice-chip">
+                    <input type="radio" name="guestSession" value="Đợt 1 — Tháng 02/2027" checked />
+                    <span class="chip-dot"></span>
+                    <span class="chip-text">Đợt 1 — Tháng 02/2027</span>
+                  </label>
+                  <label class="choice-chip">
+                    <input type="radio" name="guestSession" value="Đợt 2 — Tháng 03/2027" />
+                    <span class="chip-dot"></span>
+                    <span class="chip-text">Đợt 2 — Tháng 03/2027</span>
+                  </label>
                 </div>
-              </div>
+              </fieldset>
 
               <button type="submit" class="submit-btn">
                 <span>Xác Nhận Giữ Chỗ (~150 Khách Mời)</span>
