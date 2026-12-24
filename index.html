@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cỏ Cây Hoa Lá — Workshop: Từ Thảo Dược Việt Đến Mỹ Phẩm Thuần Chay</title>
+  <meta name="description" content="Chiến dịch CSR: Ươm Mầm Đất Việt — Workshop Từ Thảo Dược Việt Đến Mỹ Phẩm Thuần Chay. Hiểu giá trị nguyên liệu để lựa chọn có trách nhiệm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom subtle botanical cursor glow -->
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <!-- Floating Top Navigation -->
+  <header class="top-nav" id="topNav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="Cỏ Cây Hoa Lá">
+        <svg class="brand-emblem-sm" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <!-- Top-Left Leaf -->
+          <path d="M46 46 C24 46, 12 34, 12 12 C34 12, 46 24, 46 46 Z" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M43 43 C32 39, 25 32, 21 21" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <!-- Top-Right Leaf -->
+          <path d="M54 46 C54 24, 66 12, 88 12 C88 34, 76 46, 54 46 Z" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M57 43 C61 32, 68 25, 79 21" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <!-- Bottom-Left Leaf -->
+          <path d="M46 54 C46 76, 34 88, 12 88 C12 66, 24 54, 46 54 Z" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M43 57 C39 68, 32 75, 21 79" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <!-- Bottom-Right Leaf -->
+          <path d="M54 54 C76 54, 88 66, 88 88 C66 88, 54 76, 54 54 Z" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M57 57 C68 61, 75 68, 79 79" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="nav-brand-text">
+          <span class="nav-brand-name">CỎCÂY HOALÁ</span>
+          <span class="nav-brand-sub">ƯƠM MẦM ĐẤT VIỆT</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#hero">Poster Sống Động</a>
+        <a href="#story">Chiến Dịch CSR</a>
+        <a href="#ingredients">Thảo Dược Việt</a>
+        <a href="#agenda">Hoạt Động</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="mode-toggle-btn" id="posterModeBtn" title="Chuyển đổi khung nhìn Poster nguyên bản">
+          <span class="pulse-dot"></span>
+          <span id="posterModeLabel">Khung Poster 3:4</span>
+        </button>
+        <a href="#register" class="nav-cta-btn">Đăng Ký Ngay</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         HERO SECTION: LIVING ANIMATED POSTER STAGE
+         =================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+      <div class="poster-stage-wrapper" id="posterStageWrapper">
+        <div class="poster-frame" id="posterFrame">
+          <!-- Layer 1: Photorealistic Studio Stage with WebGL Organic Breeze & Liquid Shimmer -->
+          <div class="stage-media" id="stageMedia">
+            <img
+              src="assets/stage-clean.jpg"
+              alt="Tinh chất thảo dược Gừng và Sả Cỏ Cây Hoa Lá đặt trên đá cuội cùng hoa trắng, sả tươi, chanh vàng và gừng nghệ"
+              class="stage-fallback-img"
+              id="stageSourceImg"
+            />
+            <canvas class="stage-webgl-canvas" id="stageWebglCanvas"></canvas>
+          </div>
+
+          <!-- Layer 2: Volumetric Animated Morning Sunbeams -->
+          <div class="sunbeams-layer" aria-hidden="true">
+            <div class="sunbeam beam-1"></div>
+            <div class="sunbeam beam-2"></div>
+            <div class="sunbeam beam-3"></div>
+          </div>
+
+          <!-- Layer 3: Floating Botanical Pollen & Herbal Aroma Mist Canvas -->
+          <canvas class="particles-canvas" id="particlesCanvas" aria-hidden="true"></canvas>
+
+          <!-- Layer 4: Interactive Botanical Hotspots directly on the still-life objects -->
+          <div class="hotspots-layer" id="hotspotsLayer">
+            <!-- Hotspot 1: White Freesia Flower -->
+            <button
+              type="button"
+              class="hotspot"
+              style="--hx: 30%; --hy: 40%;"
+              data-title="Hương Hoa Thảo Mộc Thanh Khiết"
+              data-tag="Tầng hương đầu"
+              data-desc="Sự dịu dàng tự nhiên từ cỏ hoa thuần khiết, cân bằng nốt ấm nồng của gừng tươi và đánh thức giác quan nhẹ nhàng."
+              aria-label="Khám phá Hoa trắng thảo mộc"
+            >
+              <span class="hotspot-ring"></span>
+              <span class="hotspot-core"></span>
+            </button>
+
+            <!-- Hotspot 2: Ginger & Lemongrass Herbal Essence Bottle -->
+            <button
+              type="button"
+              class="hotspot hotspot-featured"
+              style="--hx: 56%; --hy: 46.5%;"
+              data-title="Tinh Chất Thảo Dược Gừng & Sả"
+              data-tag="100% Mỹ phẩm thuần chay"
+              data-desc="Chưng cất từ nguồn gừng sẻ và sả chanh bản địa Việt Nam, không thử nghiệm trên động vật, an lành cho làn da và đất mẹ."
+              aria-label="Khám phá Tinh chất thảo dược Gừng và Sả"
+            >
+              <span class="hotspot-ring"></span>
+              <span class="hotspot-core"></span>
+            </button>
+
+            <!-- Hotspot 3: Fresh Lemongrass Stalks -->
+            <button
+              type="button"
+              class="hotspot"
+              style="--hx: 22%; --hy: 75%;"
+              data-title="Sả Chanh Bản Địa Việt Nam"
+              data-tag="Kháng khuẩn & Thư giãn"
+              data-desc="Thu hoạch từ các vùng trồng thảo dược bền vững, giàu Citral tự nhiên giúp thanh lọc, làm dịu và giải tỏa căng thẳng."
+              aria-label="Khám phá Sả tươi bản địa"
+            >
+              <span class="hotspot-ring"></span>
+              <span class="hotspot-core"></span>
+            </button>
+
+            <!-- Hotspot 4: Fresh Citrus & Ginger/Turmeric Slices -->
+            <button
+              type="button"
+              class="hotspot"
+              style="--hx: 72%; --hy: 76%;"
+              data-title="Chanh Tươi, Gừng & Nghệ Hữu Cơ"
+              data-tag="Chống oxy hóa tự nhiên"
+              data-desc="Nguồn vitamin C và Gingerol dồi dào nuôi dưỡng sức sống tự nhiên, minh bạch nguồn gốc từ nông hộ Việt."
+              aria-label="Khám phá Chanh tươi và Gừng Nghệ"
+            >
+              <span class="hotspot-ring"></span>
+              <span class="hotspot-core"></span>
+            </button>
+
+            <!-- Floating Tooltip Card inside Stage -->
+            <div class="hotspot-card" id="hotspotCard" role="status" aria-live="polite">
+              <button type="button" class="hotspot-card-close" id="hotspotClose" aria-label="Đóng thông tin">&times;</button>
+              <span class="hotspot-card-tag" id="hotspotTag">100% Mỹ phẩm thuần chay</span>
+              <h3 class="hotspot-card-title" id="hotspotTitle">Tinh Chất Thảo Dược Gừng &amp; Sả</h3>
+              <p class="hotspot-card-desc" id="hotspotDesc">
+                Chưng cất từ nguồn gừng sẻ và sả chanh bản địa Việt Nam, không thử nghiệm trên động vật.
+              </p>
+            </div>
+          </div>
+
+          <!-- Layer 5: Poster Typography & Live Animated Content Overlay -->
+          <div class="poster-overlay">
+            <!-- Top Brand + Headline Block -->
+            <div class="poster-top">
+              <div class="poster-brand reveal-up" style="--delay: 0.08s">
+                <div class="poster-logo-lockup">
+                  <svg class="poster-logo-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <path class="leaf-path lf-1" d="M46 46 C22 46, 11 33, 11 11 C33 11, 46 22, 46 46 Z" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+                    <path class="leaf-vein lv-1" d="M42 42 C31 38, 24 31, 20 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+
+                    <path class="leaf-path lf-2" d="M54 46 C54 22, 67 11, 89 11 C89 33, 78 46, 54 46 Z" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+                    <path class="leaf-vein lv-2" d="M58 42 C62 31, 69 24, 80 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+
+                    <path class="leaf-path lf-3" d="M46 54 C46 78, 33 89, 11 89 C11 67, 22 54, 46 54 Z" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+                    <path class="leaf-vein lv-3" d="M42 58 C38 69, 31 76, 20 80" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+
+                    <path class="leaf-path lf-4" d="M54 54 C78 54, 89 67, 89 89 C67 89, 54 78, 54 54 Z" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+                    <path class="leaf-vein lv-4" d="M58 58 C69 62, 76 69, 80 80" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                  <div class="poster-wordmark">
+                    <span>CỎCÂY</span>
+                    <span>HOALÁ</span>
+                  </div>
+                </div>
+                <p class="poster-csr-tag">CHIẾN DỊCH CSR: ƯƠM MẦM ĐẤT VIỆT</p>
+              </div>
+
+              <div class="poster-heading-group">
+                <h1 class="poster-workshop-title">
+                  <span class="title-eyebrow reveal-up" style="--delay: 0.22s">WORKSHOP</span>
+                  <span class="title-main reveal-up" style="--delay: 0.36s">TỪ THẢO DƯỢC VIỆT ĐẾN MỸ PHẨM THUẦN CHAY</span>
+                </h1>
+                <p class="poster-quote reveal-up" style="--delay: 0.5s">
+                  “Hiểu giá trị nguyên liệu để lựa chọn có trách nhiệm”
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Hint Badge in Middle -->
+            <div class="stage-hint-pill" id="stageHintPill">
+              <span class="hint-sparkle">✦</span> Chạm vào các điểm sáng trên thảo dược để khám phá
+            </div>
+
+            <!-- Bottom 2-Column Info Footer matching Poster Layout -->
+            <div class="poster-bottom reveal-up" style="--delay: 0.68s">
+              <div class="poster-info-grid">
+                <div class="poster-info-col info-left">
+                  <p><strong>Thời gian:</strong> Tháng 02–03/2027 (120 phút)</p>
+                  <p><strong>Địa điểm:</strong> GigaMall, TP. Thủ Đức, TP. Hồ Chí Minh</p>
+                  <p>
+                    <strong>Quy mô:</strong> ~150 khách mời<br />
+                    <span class="info-subnote">(Sinh viên &amp; cộng đồng sống xanh)</span>
+                  </p>
+                </div>
+
+                <div class="poster-divider" aria-hidden="true"></div>
+
+                <div class="poster-info-col info-right">
+                  <ul>
+                    <li>Giao lưu khách mời &amp; Nghệ sĩ biểu diễn</li>
+                    <li>Tư vấn cùng chuyên viên</li>
+                    <li>Trải nghiệm thảo dược Việt</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Hero Action Bar Below/Beside Poster -->
+        <div class="hero-action-strip">
+          <a href="#register" class="btn-primary-gold">
+            <span>Đăng Ký Tham Dự Workshop</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#ingredients" class="btn-ghost-warm">
+            Khám Phá Nguyên Liệu Thảo Dược
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: CSR CAMPAIGN STORY - ƯƠM MẦM ĐẤT VIỆT
+         =================================================================== -->
+    <section class="story-section" id="story">
+      <div class="container">
+        <div class="story-header scroll-reveal">
+          <span class="section-kicker">CHIẾN DỊCH CSR: ƯƠM MẦM ĐẤT VIỆT</span>
+          <h2 class="section-title">Mỗi giọt tinh chất là một câu chuyện của đất mẹ Việt Nam</h2>
+          <p class="section-lead">
+            Khi hiểu rõ cây sả lớn lên từ vùng đất nào, củ gừng được thu hái ra sao và công thức thuần chay gìn giữ sự sống thế nào, mỗi lựa chọn chăm sóc bản thân của chúng ta đều trở thành một hành động tử tế với thiên nhiên.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card scroll-reveal" style="--stagger: 0.05s">
+            <div class="stat-number"><span class="counter" data-target="120">0</span><small>phút</small></div>
+            <h3>Trải Nghiệm Đa Giác Quan</h3>
+            <p>Chạm, ngửi, lắng nghe và tự tay cảm nhận sự chuyển hóa từ thảo mộc thô mộc đến tinh chất thuần chay tinh khiết.</p>
+          </article>
+
+          <article class="stat-card scroll-reveal" style="--stagger: 0.15s">
+            <div class="stat-number">~<span class="counter" data-target="150">0</span><small>khách</small></div>
+            <h3>Kết Nối Thế Hệ Sống Xanh</h3>
+            <p>Không gian gần gũi dành riêng cho sinh viên và cộng đồng yêu lối sống bền vững tại TP. Thủ Đức, TP. Hồ Chí Minh.</p>
+          </article>
+
+          <article class="stat-card scroll-reveal" style="--stagger: 0.25s">
+            <div class="stat-number"><span class="counter" data-target="100">0</span><small>%</small></div>
+            <h3>Thuần Chay &amp; Trách Nhiệm</h3>
+            <p>Tôn vinh nông sản thảo dược bản địa Việt Nam, minh bạch nguồn gốc, không thử nghiệm trên động vật.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: INTERACTIVE VIETNAMESE HERBAL INGREDIENTS SHOWCASE
+         =================================================================== -->
+    <section class="ingredients-section" id="ingredients">
+      <div class="container">
+        <div class="section-split-head scroll-reveal">
+          <div>
+            <span class="section-kicker">BẢN GIAO HƯỞNG NGUYÊN LIỆU</span>
+            <h2 class="section-title">Từ Thảo Dược Việt Đến Mỹ Phẩm Thuần Chay</h2>
+          </div>
+          <p class="section-side-note">
+            “Hiểu giá trị nguyên liệu để lựa chọn có trách nhiệm” — Khám phá 4 mảnh ghép thảo mộc xuất hiện trong không gian trưng bày workshop.
+          </p>
+        </div>
+
+        <div class="bento-ingredients">
+          <!-- Card 1: Featured Essence Bottle -->
+          <article class="ing-card ing-card-featured scroll-reveal" data-tilt>
+            <div class="ing-img-wrap">
+              <img src="assets/detail-bottle.jpg" alt="Tinh chất thảo dược Gừng và Sả Cỏ Cây Hoa Lá" loading="lazy" />
+              <span class="ing-badge">Sản phẩm tiêu biểu</span>
+            </div>
+            <div class="ing-body">
+              <h3>Tinh Chất Thảo Dược Gừng &amp; Sả</h3>
+              <p class="ing-en">Ginger &amp; Lemongrass Herbal Essence</p>
+              <p>
+                Sự kết hợp hài hòa giữa chiết xuất gừng sẻ ấm áp và tinh dầu sả chanh thanh mát, giữ trọn hoạt chất sinh học tự nhiên nhờ quy trình chiết xuất xanh.
+              </p>
+              <div class="ing-tags">
+                <span>Thuần chay</span>
+                <span>Không Paraben</span>
+                <span>Thảo dược bản địa</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Fresh Lemongrass -->
+          <article class="ing-card scroll-reveal" style="--stagger: 0.1s" data-tilt>
+            <div class="ing-img-wrap">
+              <img src="assets/detail-lemongrass.jpg" alt="Sả chanh tươi và đá cuội tự nhiên" loading="lazy" />
+              <span class="ing-badge">Thanh lọc</span>
+            </div>
+            <div class="ing-body">
+              <h3>Sả Chanh Bản Địa</h3>
+              <p>Hương thơm sảng khoái đặc trưng của đồng quê Việt, hỗ trợ kháng khuẩn tự nhiên, làm sạch dịu nhẹ và thư giãn tinh thần.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Citrus & Ginger/Turmeric -->
+          <article class="ing-card scroll-reveal" style="--stagger: 0.18s" data-tilt>
+            <div class="ing-img-wrap">
+              <img src="assets/detail-citrus-ginger.jpg" alt="Chanh vàng tươi và lát gừng nghệ hữu cơ" loading="lazy" />
+              <span class="ing-badge">Nuôi dưỡng</span>
+            </div>
+            <div class="ing-body">
+              <h3>Gừng Sẻ, Nghệ Vàng &amp; Chanh Tươi</h3>
+              <p>Giàu chất chống oxy hóa Gingerol, Curcumin và axit thực vật tự nhiên giúp đánh thức vẻ rạng rỡ và ấm áp cho làn da.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: White Botanical Blossom -->
+          <article class="ing-card ing-card-wide scroll-reveal" style="--stagger: 0.24s" data-tilt>
+            <div class="ing-img-wrap">
+              <img src="assets/detail-flower.jpg" alt="Nhánh hoa trắng tinh khôi dưới nắng ấm" loading="lazy" />
+              <span class="ing-badge">Cân bằng</span>
+            </div>
+            <div class="ing-body">
+              <h3>Hương Hoa Thảo Mộc Tinh Khôi</h3>
+              <p>Biểu tượng của vẻ đẹp thuần chay lành tính — mềm mại, trong trẻo và tôn trọng nhịp thở tự nhiên của hệ sinh thái đất Việt.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: 120-MINUTE WORKSHOP JOURNEY & ACTIVITIES
+         =================================================================== -->
+    <section class="agenda-section" id="agenda">
+      <div class="container">
+        <div class="story-header scroll-reveal">
+          <span class="section-kicker">HÀNH TRÌNH 120 PHÚT TẠI GIGAMALL</span>
+          <h2 class="section-title">3 Trải Nghiệm Đáng Nhớ Tại Workshop</h2>
+          <p class="section-lead">
+            Tháng 02–03/2027 • GigaMall, TP. Thủ Đức, TP. Hồ Chí Minh
+          </p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-item scroll-reveal">
+            <div class="timeline-time">Phần 01 • 40 Phút</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="activity-pill">Hoạt động trọng tâm</span>
+              <h3>Trải Nghiệm Thảo Dược Việt</h3>
+              <p>
+                Trực tiếp chạm vào nguyên liệu tươi (gừng sẻ, sả chanh, nghệ vàng, cam chanh), tìm hiểu quy trình từ nông trại bền vững đến lọ mỹ phẩm thuần chay và tự tay pha chế mùi hương thảo mộc cá nhân.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item scroll-reveal">
+            <div class="timeline-time">Phần 02 • 40 Phút</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="activity-pill">Kiến thức &amp; Cá nhân hóa</span>
+              <h3>Tư Vấn Cùng Chuyên Viên</h3>
+              <p>
+                Giải mã bảng thành phần mỹ phẩm thuần chay cùng đội ngũ chuyên viên Cỏ Cây Hoa Lá. Phân tích tình trạng da/tóc và học cách đọc hiểu giá trị nguyên liệu để đưa ra lựa chọn tiêu dùng có trách nhiệm.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item scroll-reveal">
+            <div class="timeline-time">Phần 03 • 40 Phút</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="activity-pill">Cảm hứng &amp; Kết nối</span>
+              <h3>Giao Lưu Khách Mời &amp; Nghệ Sĩ Biểu Diễn</h3>
+              <p>
+                Thưởng thức không gian âm nhạc acoustic mộc mạc tràn ngập nắng ấm, lắng nghe chia sẻ truyền cảm hứng từ khách mời sống xanh và kết nối cùng ~150 bạn sinh viên, cộng đồng yêu thiên nhiên.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: REGISTRATION & DIGITAL INVITATION PASS
+         =================================================================== -->
+    <section class="register-section" id="register">
+      <div class="container">
+        <div class="register-shell scroll-reveal">
+          <div class="register-info">
+            <span class="section-kicker">GIỮ CHỖ THAM DỰ MIỄN PHÍ</span>
+            <h2 class="section-title">Cùng Ươm Mầm Lối Sống Xanh Có Trách Nhiệm</h2>
+            <p class="register-desc">
+              Sự kiện giới hạn quy mô <strong>~150 khách mời</strong> nhằm đảm bảo không gian trải nghiệm thảo dược sâu sắc và ấm cúng nhất cho từng người tham dự.
+            </p>
+
+            <div class="event-meta-cards">
+              <div class="meta-row">
+                <span class="meta-icon" aria-hidden="true">◷</span>
+                <div>
+                  <strong>Thời gian tổ chức</strong>
+                  <p>Tháng 02–03/2027 (Thời lượng: 120 phút)</p>
+                </div>
+              </div>
+              <div class="meta-row">
+                <span class="meta-icon" aria-hidden="true">⌖</span>
+                <div>
+                  <strong>Địa điểm</strong>
+                  <p>TTTM GigaMall, TP. Thủ Đức, TP. Hồ Chí Minh</p>
+                </div>
+              </div>
+              <div class="meta-row">
+                <span class="meta-icon" aria-hidden="true">❀</span>
+                <div>
+                  <strong>Đối tượng ưu tiên</strong>
+                  <p>Sinh viên &amp; cộng đồng sống xanh (~150 khách mời)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="register-form-box">
+            <form id="workshopForm" class="workshop-form">
+              <h3>Đăng Ký Nhận Vé Mời</h3>
+              <p class="form-sub">Điền thông tin để nhận thẻ mời điện tử từ chiến dịch CSR Ươm Mầm Đất Việt.</p>
+
+              <div class="field-group">
+                <label for="guestName">Họ và tên của bạn</label>
+                <input type="text" id="guestName" name="guestName" placeholder="Ví dụ: Nguyễn Minh Anh" required />
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="guestEmail">Email nhận vé</label>
+                  <input type="email" id="guestEmail" name="guestEmail" placeholder="ban@email.com" required />
+                </div>
+                <div class="field-group">
+                  <label for="guestPhone">Số điện thoại</label>
+                  <input type="tel" id="guestPhone" name="guestPhone" placeholder="09xx xxx xxx" required />
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="guestGroup">Bạn thuộc nhóm khách mời</label>
+                  <select id="guestGroup" name="guestGroup">
+                    <option value="Sinh viên">Sinh viên các trường ĐH / CĐ</option>
+                    <option value="Cộng đồng sống xanh">Thành viên Cộng đồng sống xanh</option>
+                    <option value="Yêu mỹ phẩm thuần chay">Người yêu thích thảo dược &amp; thuần chay</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="guestSession">Khung đợt mong muốn</label>
+                  <select id="guestSession" name="guestSession">
+                    <option value="Đợt 1 — Tháng 02/2027">Đợt 1 — Tháng 02/2027</option>
+                    <option value="Đợt 2 — Tháng 03/2027">Đợt 2 — Tháng 03/2027</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <span>Xác Nhận Giữ Chỗ (~150 Khách Mời)</span>
+              </button>
+            </form>
+
+            <!-- Generated Digital Herbal Ticket Pass (Hidden until submit) -->
+            <div class="ticket-pass" id="ticketPass" hidden>
+              <div class="ticket-header">
+                <span class="ticket-badge">VÉ MỜI ĐIỆN TỬ • CSR ƯƠM MẦM ĐẤT VIỆT</span>
+                <h4>WORKSHOP: TỪ THẢO DƯỢC VIỆT ĐẾN MỸ PHẨM THUẦN CHAY</h4>
+              </div>
+              <div class="ticket-body">
+                <div class="ticket-row">
+                  <span>Khách mời:</span>
+                  <strong id="ticketGuestName">—</strong>
+                </div>
+                <div class="ticket-row">
+                  <span>Nhóm khách:</span>
+                  <strong id="ticketGuestGroup">—</strong>
+                </div>
+                <div class="ticket-row">
+                  <span>Thời gian:</span>
+                  <strong id="ticketGuestSession">Tháng 02–03/2027 (120 phút)</strong>
+                </div>
+                <div class="ticket-row">
+                  <span>Địa điểm:</span>
+                  <strong>GigaMall, TP. Thủ Đức, TP. HCM</strong>
+                </div>
+                <div class="ticket-row">
+                  <span>Mã giữ chỗ:</span>
+                  <strong class="ticket-code" id="ticketCode">#CCHL-2027</strong>
+                </div>
+              </div>
+              <p class="ticket-quote">“Hiểu giá trị nguyên liệu để lựa chọn có trách nhiệm”</p>
+              <button type="button" class="ticket-reset-btn" id="ticketResetBtn">Đăng ký thêm khách mời khác</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>CỎCÂY HOALÁ</strong> • Chiến dịch CSR: Ươm Mầm Đất Việt
+      </div>
+      <div class="footer-note">
+        Workshop Từ Thảo Dược Việt Đến Mỹ Phẩm Thuần Chay • Tháng 02–03/2027 • GigaMall TP. Thủ Đức
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
