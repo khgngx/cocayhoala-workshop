@@ -440,39 +440,4 @@ document.addEventListener('DOMContentLoaded', () => {
     revealEls.forEach((el) => el.classList.add('in-view'));
     counters.forEach((c) => { c.textContent = c.dataset.target; });
   }
-
-  /* ------------------------------------------------------------------------
-     8. REGISTRATION FORM -> DIGITAL HERBAL INVITATION PASS
-     ------------------------------------------------------------------------ */
-  const form = document.getElementById('workshopForm');
-  const ticketPass = document.getElementById('ticketPass');
-  const ticketResetBtn = document.getElementById('ticketResetBtn');
-
-  if (form && ticketPass) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('guestName').value.trim() || 'Khách mời Sống Xanh';
-      const groupEl = form.querySelector('input[name="guestGroup"]:checked');
-      const sessionEl = form.querySelector('input[name="guestSession"]:checked');
-      const group = groupEl ? groupEl.value : 'Sinh viên';
-      const session = sessionEl ? sessionEl.value : 'Đợt 1 — Tháng 02/2027';
-      const randCode = 'CCHL-' + Math.floor(1000 + Math.random() * 9000);
-
-      document.getElementById('ticketGuestName').textContent = name;
-      document.getElementById('ticketGuestGroup').textContent = group;
-      document.getElementById('ticketGuestSession').textContent = `${session} (120 phút)`;
-      document.getElementById('ticketCode').textContent = `#${randCode}`;
-
-      form.hidden = true;
-      ticketPass.hidden = false;
-    });
-  }
-
-  if (ticketResetBtn && form && ticketPass) {
-    ticketResetBtn.addEventListener('click', () => {
-      form.reset();
-      ticketPass.hidden = true;
-      form.hidden = false;
-    });
-  }
 });
