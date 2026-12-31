@@ -64,6 +64,13 @@ Trang web tương tác với hiệu ứng chuyển động sống động (WebGL
 * **Production (GitHub Pages):** https://khgngx.github.io/cocayhoala-workshop/
 * **Sự kiện:** Tháng 02–03/2027 (120 phút) • GigaMall, TP. Thủ Đức, TP. Hồ Chí Minh
 
+### Features / Tính năng
+
+* **WebGL shader & morning sunrays** — Hiệu ứng ánh sáng sớm chuyển động mượt mà ngay trên trình duyệt.
+* **2D Canvas herbal particles** — Hạt phấn hương thảo mộc bay lơ lửng tương tác theo chuyển động chuột.
+* **3D Parallax hero** — Chiều sâu lớp ảnh poster và chi tiết thảo dược khi di chuyển hoặc cuộn trang.
+* **Zero build step** — Chạy trực tiếp trên GitHub Pages không cần bundler.
+
 ### Built With / Công nghệ
 
 [![HTML5][HTML5-shield]][HTML5-url]
@@ -89,7 +96,12 @@ cocayhoala-workshop/
 
 ## Getting Started / Bắt đầu
 
-No build step is required. Just clone the repo and open `index.html` in a browser or serve it locally:
+### Prerequisites / Yêu cầu
+
+* A modern web browser (Chrome, Safari, Firefox, Edge)
+* Optional: Python 3 to run a local static server
+
+### Installation / Cài đặt
 
 ```sh
 git clone https://github.com/khgngx/cocayhoala-workshop.git
@@ -97,7 +109,9 @@ cd cocayhoala-workshop
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+## Usage / Sử dụng
+
+Open `http://localhost:8000` in your browser, or visit the live deployment at https://khgngx.github.io/cocayhoala-workshop/. Move your cursor across the hero section to interact with the 3D parallax and herbal particles.
 
 <p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
